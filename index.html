@@ -3,78 +3,189 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Happy Birthday ✿</title>
+<meta name="theme-color" content="#08080b">
+<title>EDGE.EXE — Birthday Edition</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#58384b;background:#fae9e7;font-family:Georgia,serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,#fff7e9 0%,transparent 58%),radial-gradient(ellipse at 0% 90%,#e7b8c9,transparent 48%),radial-gradient(ellipse at 100% 5%,#efc8d4,transparent 45%)}
-.page{position:relative;min-height:100vh;display:grid;place-items:center;padding:32px 18px}
-.card{position:relative;width:min(900px,100%);text-align:center;padding:38px 20px 30px;border:1px solid #fff9;border-radius:36px;background:linear-gradient(155deg,#fff9,#fff3);box-shadow:0 24px 80px #9a526329,inset 0 0 0 7px #fff3;overflow:hidden}
-.eyebrow{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#98536a}
-h1{position:relative;margin:12px 0 0;font-weight:400;font-size:clamp(48px,9vw,104px);line-height:.96;letter-spacing:-.065em;color:#813e58;text-shadow:0 2px #fff}
-h1 em{font-weight:400;color:#b05270}
-.sub{margin:16px auto 0;max-width:480px;font-size:clamp(16px,2.4vw,21px);line-height:1.5;color:#704c5d}
-.scene{width:min(570px,100%);display:block;margin:0 auto;overflow:visible}
-.flame{transform-box:fill-box;transform-origin:center bottom;animation:flicker .8s ease-in-out infinite alternate}
-.flower{transform-box:fill-box;transform-origin:center;animation:sway 5s ease-in-out infinite alternate}
-.flower:nth-of-type(even){animation-delay:-2s}
-@keyframes flicker{0%{transform:scale(.94,1) rotate(-5deg)}100%{transform:scale(1.08,.9) rotate(5deg)}}
-@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
-button{border:0;background:#88445e;color:#fff8f2;border-radius:100px;padding:14px 25px;font:600 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 16px #88445e40;transition:transform .2s,background .2s}
-button:hover{transform:translateY(-2px);background:#71354d}button:focus-visible{outline:3px solid #a64e71;outline-offset:4px}
-.foot{font:500 11px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#905e70;margin-top:19px}
-.confetti{position:fixed;top:-20px;left:0;pointer-events:none;z-index:5;animation:fall var(--dur) linear forwards}
-@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(720deg)}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#08080b;--panel:#121218;--purple:#a855f7;--violet:#7c3aed;--gold:#ffd166;--pink:#ff4d8d;--cyan:#22d3ee;--white:#f8f8ff;--muted:#b7b3c9}
+body{margin:0;background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}
+button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}button:disabled{opacity:.45;cursor:default}
+#sky{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,#291346 0%,#100d1b 42%,#08080b 78%);transition:background 1s}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+header{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px clamp(16px,4vw,56px);border-bottom:1px solid #a855f72a;background:#08080b88;backdrop-filter:blur(12px)}
+.brand{font-weight:900;letter-spacing:.12em;background:none;border:0;padding:8px 0;font-size:clamp(15px,3vw,22px)}.brand b{color:var(--purple)}.tools{display:flex;gap:8px;align-items:center}
+.small,.ghost{background:#171422;border:1px solid #a855f744;border-radius:12px;padding:9px 13px;font-size:12px;letter-spacing:.06em}.small:hover,.ghost:hover{border-color:var(--purple)}
+.progress{position:relative;height:3px;background:#231b31}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--pink),var(--gold));box-shadow:0 0 12px var(--purple);transition:width .5s}
+main{position:relative;z-index:2;min-height:calc(100svh - 76px);display:grid;place-items:center;padding:clamp(20px,5vw,64px) 16px}
+.screen{width:min(900px,100%);text-align:center;animation:enter .55s ease both}.screen.wide{width:min(1050px,100%)}
+@keyframes enter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:750;letter-spacing:.27em;text-transform:uppercase;margin:0 0 14px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(44px,10vw,108px);font-weight:900;line-height:.94;letter-spacing:-.065em}h2{font-size:clamp(30px,6vw,60px);line-height:1.05;letter-spacing:-.045em}h3{font-size:20px;letter-spacing:-.02em}
+.gradient{background:linear-gradient(120deg,#fff 12%,#d3a5ff 45%,var(--pink) 78%,var(--gold));color:transparent;background-clip:text;-webkit-background-clip:text}
+.lead{font-size:clamp(16px,2.4vw,21px);line-height:1.65;color:var(--muted);max-width:640px;margin:18px auto}.copy{line-height:1.75;color:#ddd9eb}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.panel{background:linear-gradient(145deg,#21182eaa,#121218e8);border:1px solid #a855f74d;border-radius:26px;padding:clamp(20px,4vw,42px);box-shadow:0 20px 70px #0006,inset 0 1px #ffffff0d}
+.actions{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:24px}
+.primary{border:1px solid #d6b0ff77;border-radius:14px;padding:15px 23px;background:linear-gradient(120deg,#7031d1,#9a38c8);font-size:13px;font-weight:800;letter-spacing:.1em;box-shadow:0 5px 24px #7c3aed44;transition:transform .18s,box-shadow .18s;touch-action:none;user-select:none}
+.primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 30px #a855f766}.primary:active{transform:scale(.97)}
+.meter{height:9px;background:#282137;border-radius:20px;overflow:hidden;margin:14px auto;width:min(420px,100%)}.meter i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--purple),var(--pink),var(--gold));box-shadow:0 0 12px var(--purple);transition:width .12s}
+.status{min-height:27px;margin:12px auto;color:var(--gold);font-size:15px}.divider{height:1px;background:linear-gradient(90deg,transparent,#a855f766,transparent);margin:24px auto}
+.art{display:block;width:min(510px,100%);margin:12px auto;overflow:visible}.float{animation:float 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes float{to{transform:translateY(-10px) rotate(2deg)}}@keyframes flame{from{transform:scale(.94,1) rotate(-5deg)}to{transform:scale(1.08,.92) rotate(6deg)}}
+.flame{animation:flame .65s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center bottom}.candle{cursor:pointer}.candle:focus-visible{outline:2px solid var(--cyan)}
+.balloon{cursor:grab;touch-action:none;user-select:none}.balloon:active{cursor:grabbing}.balloon.warn{animation:shake .14s infinite alternate}
+@keyframes shake{from{transform:translateX(-3px) rotate(-1deg)}to{transform:translateX(3px) rotate(1deg)}}.shake{animation:shake .12s 4 alternate}
+.flowers{position:absolute;pointer-events:none;opacity:.65;width:clamp(72px,14vw,175px);bottom:5%;z-index:1}.flowers.left{left:0}.flowers.right{right:0;transform:scaleX(-1)}
+#sky{background:radial-gradient(ellipse at 50% 40%,rgba(82,42,79,var(--heat,0)) 0%,transparent 62%),radial-gradient(ellipse at 50% 40%,#291346 0%,#100d1b 42%,#08080b 78%)}
+#cakeView{filter:drop-shadow(0 0 calc(var(--warm,0)*5px) #ffd16666);transition:filter .5s}
+.giftart{width:min(250px,70%);margin:20px auto;display:block;filter:drop-shadow(0 0 25px #a855f777)}.giftart.charge{animation:shake .18s infinite alternate}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:22px 0}.tile{border:1px solid #a855f744;border-radius:17px;padding:18px 10px;background:linear-gradient(150deg,#241a34,#14121d);font-weight:700;font-size:13px;letter-spacing:.04em;transition:transform .2s,border-color .2s}.tile:hover{transform:translateY(-3px);border-color:var(--purple)}.tile span{display:block;color:var(--gold);font-size:26px;margin-bottom:7px}
+.message{text-align:left;max-width:720px;margin:auto;font-family:Georgia,serif;font-size:clamp(17px,2.4vw,22px);line-height:1.7}.message p{margin:0 0 16px}.message h2{font-family:system-ui,sans-serif;margin-bottom:20px}.signature{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px;font-family:system-ui,sans-serif;font-size:13px;color:var(--muted)}input{background:#100e19;border:1px solid #a855f766;border-radius:9px;padding:9px;color:white;max-width:100%}
+.achievements{list-style:none;padding:0;text-align:left;max-width:520px;margin:18px auto}.achievements li{padding:10px 14px;border-bottom:1px solid #a855f733}.achievements li:before{content:"✦";color:var(--gold);margin-right:12px}
+.overlay{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#08080be8;padding:18px}.overlay .panel{width:min(480px,100%);text-align:center}.overlay[hidden]{display:none}
+.party #sky{animation:party 7s ease-in-out infinite alternate}@keyframes party{0%{background:radial-gradient(ellipse,#482375,#08080b 75%)}50%{background:radial-gradient(ellipse,#104b55,#08080b 75%)}100%{background:radial-gradient(ellipse,#602039,#08080b 75%)}}
+.party .screen{animation:groove .7s ease-in-out infinite alternate}@keyframes groove{to{transform:translateY(-3px) rotate(.4deg)}}
+.note{font:italic 19px Georgia,serif;color:var(--gold)}.scan{height:8px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:scan 1s infinite}@keyframes scan{from{transform:translateY(-12px)}to{transform:translateY(12px)}}
+@media(max-width:520px){header{padding:10px 14px}.small{padding:8px}.flowers{opacity:.28}.panel{border-radius:19px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{font-size:11px}.actions>*{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<main class="page">
-<section class="card" aria-label="Birthday celebration">
-<div class="eyebrow">✦ &nbsp; A little celebration &nbsp; ✦</div>
-<h1>Happy <em>Birthday!</em></h1>
-<p class="sub">May your day bloom with joy, sparkle with love, and be as wonderful as you are.</p>
-<svg class="scene" viewBox="0 0 560 300" role="img" aria-label="A pink birthday cake surrounded by blooming flowers and glowing candles">
-<defs>
-<linearGradient id="cake" x2="0" y2="1"><stop stop-color="#f7a9b7"/><stop offset="1" stop-color="#d77991"/></linearGradient>
-<linearGradient id="icing" x2="0" y2="1"><stop stop-color="#fff4e5"/><stop offset="1" stop-color="#f8c9cc"/></linearGradient>
-<radialGradient id="glow"><stop stop-color="#ffd781" stop-opacity=".8"/><stop offset="1" stop-color="#ffd781" stop-opacity="0"/></radialGradient>
-<g id="daisy"><g fill="#fff0e2" stroke="#e4a6b3" stroke-width="1">
-<ellipse cy="-12" rx="5.5" ry="11"/><ellipse cy="-12" rx="5.5" ry="11" transform="rotate(45)"/><ellipse cy="-12" rx="5.5" ry="11" transform="rotate(90)"/><ellipse cy="-12" rx="5.5" ry="11" transform="rotate(135)"/><ellipse cy="-12" rx="5.5" ry="11" transform="rotate(180)"/><ellipse cy="-12" rx="5.5" ry="11" transform="rotate(225)"/><ellipse cy="-12" rx="5.5" ry="11" transform="rotate(270)"/><ellipse cy="-12" rx="5.5" ry="11" transform="rotate(315)"/></g><circle r="7" fill="#e8ac56"/></g>
-<g id="rose"><path d="M-19 2Q-23-13-10-15Q0-27 11-16Q25-14 20 2Q17 18 0 19Q-15 17-19 2" fill="#d87591"/><path d="M-13-3Q-8-18 7-12Q19-5 8 8Q-1 17-11 5Q-18-4-5-9Q5-13 10-3Q12 5 2 7Q-7 7-7-1Q-4-7 3-4Q8 0 2 3" fill="none" stroke="#aa506e" stroke-width="2.4" stroke-linecap="round"/></g>
-<g id="candle"><rect x="-5" y="-38" width="10" height="38" rx="3" fill="#a95d80"/><path d="M-5-29L5-34M-5-17L5-22M-5-5L5-10" stroke="#f8d3d5" stroke-width="3"/><circle cy="-48" r="22" fill="url(#glow)"/><path class="flame" d="M0-62Q-13-46-5-41Q0-35 5-42Q11-49 0-62" fill="#f4a441"/><path d="M0-52Q-5-44 0-41Q5-44 0-52" fill="#fff1ad"/></g>
-</defs>
-<g fill="none" stroke="#749078" stroke-width="3" stroke-linecap="round"><path d="M116 256Q81 199 56 132M115 256Q89 184 101 104M444 256Q478 199 504 132M445 256Q471 184 459 104"/><path d="M105 234Q65 213 36 185M455 234Q495 213 524 185"/></g>
-<g fill="#82967a"><path d="M83 207Q48 207 49 181Q78 181 83 207M94 224Q94 194 116 187Q123 210 94 224M74 172Q44 168 40 145Q66 147 74 172M96 158Q101 130 121 128Q121 150 96 158M477 207Q512 207 511 181Q482 181 477 207M466 224Q466 194 444 187Q437 210 466 224M486 172Q516 168 520 145Q494 147 486 172M464 158Q459 130 439 128Q439 150 464 158"/></g>
-<g transform="translate(56 132)"><use href="#daisy" class="flower"/></g><g transform="translate(101 104)"><use href="#rose" class="flower"/></g><g transform="translate(36 185) scale(.8)"><use href="#rose" class="flower"/></g>
-<g transform="translate(504 132)"><use href="#daisy" class="flower"/></g><g transform="translate(459 104)"><use href="#rose" class="flower"/></g><g transform="translate(524 185) scale(.8)"><use href="#rose" class="flower"/></g>
-<ellipse cx="280" cy="270" rx="166" ry="13" fill="#a75e7540"/>
-<ellipse cx="280" cy="262" rx="159" ry="12" fill="#fff1df" stroke="#d6a4ae" stroke-width="2"/>
-<rect x="140" y="190" width="280" height="67" rx="13" fill="url(#cake)"/>
-<path d="M140 202Q140 183 280 182Q420 183 420 202V214Q409 226 398 213Q386 205 374 219Q361 233 346 216Q331 205 315 219Q302 232 288 217Q273 204 257 219Q243 234 228 217Q213 204 199 218Q185 231 171 215Q155 206 140 218Z" fill="url(#icing)"/>
-<path d="M151 242Q280 254 409 242" fill="none" stroke="#f6c0c4" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
-<rect x="188" y="139" width="184" height="55" rx="10" fill="url(#cake)"/>
-<path d="M188 151Q188 133 280 132Q372 133 372 151V159Q361 173 350 159Q340 150 329 163Q318 176 307 161Q295 150 284 163Q272 176 260 161Q248 151 236 163Q225 176 214 161Q201 151 188 163Z" fill="url(#icing)"/>
-<g fill="#fff0df"><circle cx="210" cy="181" r="2"/><circle cx="229" cy="184" r="2"/><circle cx="249" cy="185" r="2"/><circle cx="270" cy="186" r="2"/><circle cx="291" cy="186" r="2"/><circle cx="312" cy="185" r="2"/><circle cx="333" cy="184" r="2"/><circle cx="352" cy="181" r="2"/></g>
-<g transform="translate(232 139)"><use href="#candle"/></g><g transform="translate(280 136)"><use href="#candle"/></g><g transform="translate(328 139)"><use href="#candle"/></g>
-<g fill="#c58a63"><path d="M142 72l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M413 65l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><circle cx="165" cy="112" r="2"/><circle cx="397" cy="108" r="2"/></g>
-</svg>
-<button id="celebrate" type="button">✦ &nbsp; Celebrate! &nbsp; ✦</button>
-<div class="foot" aria-live="polite" id="wish">With love &amp; birthday wishes</div>
-</section>
-</main>
+<div id="sky"></div><canvas id="fx" aria-hidden="true"></canvas>
+<header><button class="brand" id="brand" aria-label="EDGE.EXE logo">EDGE<b>.EXE</b></button><div class="tools"><button class="small" id="sound" aria-pressed="false">Sound off</button><button class="small" id="skip">Skip scene</button></div></header>
+<div class="progress" role="progressbar" aria-label="Experience progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar"></i></div>
+<main id="main"></main>
+<div class="overlay" id="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="eyebrow" id="modalTitle">Birthday protocol</div><div id="modalText" class="lead"></div><div id="modalExtra"></div><div class="actions"><button class="primary" id="closeModal">Continue</button></div></section></div>
 <script>
-document.getElementById('celebrate').addEventListener('click',()=>{
- document.getElementById('wish').textContent='Your birthday wish is on its way ✨';
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const colors=['#b85d7b','#e6a1ad','#eab76c','#8c9d80','#fff2de'];
- for(let i=0;i<85;i++){
-  const p=document.createElement('i');p.className='confetti';
-  const s=5+Math.random()*8;
-  Object.assign(p.style,{left:Math.random()*100+'vw',width:s+'px',height:s*0.65+'px',background:colors[i%colors.length],borderRadius:i%3===0?'50%':'2px'});
-  p.style.setProperty('--dur',2+Math.random()*2+'s');p.style.setProperty('--drift',(Math.random()*240-120)+'px');
-  document.body.append(p);p.addEventListener('animationend',()=>p.remove(),{once:true});
- }
-});
+(function(){
+"use strict";
+const $=id=>document.getElementById(id), main=$("main");
+const S={stage:0,sound:false,balloons:[],active:0,lit:[],blown:0,gift:0,charge:0,ach:new Set(),eggs:new Set(),signature:"Your friend",party:false,dance:false,anger:0,logo:0,mode:"",hold:false};
+const colors=["#a855f7","#ff4d8d","#22d3ee","#ffd166","#7c3aed"];
+const labels=["Initializing","Mission","Balloons","Cake","Lighting","Wish","Blowing","Celebration","Gift","Message","Playground","Achievement"];
+let ctx=null,master=null,musicTimer=null,micStream=null,analyser=null,micSource=null,micPending=false,blowMeter=0,holdStop=null,sceneTimer=0,lastFocus=null;
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function audio(){if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.16;master.connect(ctx.destination)}catch(e){return null}}if(ctx.state==="suspended")ctx.resume().catch(()=>{});return ctx}
+function tone(hz=440,d=.12,type="sine",end=hz,vol=.25){if(!S.sound)return;const a=audio();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type;o.frequency.setValueAtTime(hz,t);o.frequency.exponentialRampToValueAtTime(Math.max(25,end),t+d);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function chime(){[523,659,784,1047].forEach((n,i)=>setTimeout(()=>tone(n,.22),i*100))}
+function clickSound(){tone(600,.07,"sine",800)}
+function setMusic(){clearInterval(musicTimer);musicTimer=null;if(!S.sound||S.stage<2)return;let k=0;const notes=[261.6,329.6,392,523.3,392,329.6,293.7,392];musicTimer=setInterval(()=>{tone(notes[k++%notes.length],.3,"sine",undefined,.055);if(S.party||S.dance)tone(130.8,.18,"triangle",undefined,.08)},450)}
+$("sound").onclick=()=>{S.sound=!S.sound;if(S.sound){audio();clickSound()}$("sound").textContent=S.sound?"Sound on":"Sound off";$("sound").setAttribute("aria-pressed",S.sound);setMusic()};
+const canvas=$("fx"),c=canvas.getContext("2d");let W=innerWidth,H=innerHeight,particles=[],stars=[];
+function resize(){W=innerWidth;H=innerHeight;const d=Math.min(devicePixelRatio||1,2);canvas.width=W*d;canvas.height=H*d;c.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.min(100,Math.round(W*H/11000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.4,p:Math.random()*6}))}
+addEventListener("resize",resize);resize();
+function burst(x=W/2,y=H*.48,n=90,kind="confetti"){if(reduced)return;for(let i=0;i<n;i++){let a=Math.random()*Math.PI*2,v=2+Math.random()*8;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,life:60+Math.random()*70,max:130,col:colors[i%5],s:3+Math.random()*6,rot:Math.random()*6,kind})}if(particles.length>700)particles.splice(0,particles.length-700)}
+let tick=0;function frame(){c.clearRect(0,0,W,H);tick++;for(const s of stars){c.globalAlpha=.3+.2*Math.sin(tick*.018+s.p);c.fillStyle=s.p>3?"#ffd166":"#bd9aff";c.beginPath();c.arc(s.x,s.y,s.r,0,7);c.fill()}c.globalAlpha=1;for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.075;p.vx*=.992;p.rot+=.08;p.life--;if(p.life<=0||p.y>H+40){particles.splice(i,1);continue}c.save();c.globalAlpha=Math.min(1,p.life/30);c.translate(p.x,p.y);c.rotate(p.rot);c.fillStyle=p.col;if(p.kind==="money"){c.fillStyle="#78c895";c.fillRect(-15,-7,30,14);c.fillStyle="#214c34";c.font="bold 10px sans-serif";c.fillText("$",-3,4)}else c.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);c.restore()}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+function modal(msg,title="Birthday protocol",extra=""){lastFocus=document.activeElement;$("modalTitle").textContent=title;$("modalText").textContent=msg;$("modalExtra").innerHTML=extra;$("overlay").hidden=false;$("closeModal").focus()}
+function closeModal(){$("overlay").hidden=true;$("modalExtra").innerHTML="";if(lastFocus&&lastFocus.isConnected)lastFocus.focus()}
+$("closeModal").onclick=closeModal;addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("overlay").hidden)closeModal();if(e.key==="Tab"&&!$("overlay").hidden){const a=[...$("overlay").querySelectorAll("button,input")];if(e.shiftKey&&document.activeElement===a[0]){e.preventDefault();a.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===a.at(-1)){e.preventDefault();a[0].focus()}}});
+function egg(id,msg){if(S.eggs.has(id))return;S.eggs.add(id);S.ach.add("Secret explorer");burst(W*.5,H*.22,40);modal(msg,"Secret discovered")}
+$("brand").onclick=()=>{if(++S.logo===5)egg("logo","Still exploring? I respect the dedication.")};
+addEventListener("keydown",e=>{if(e.altKey&&e.key.toLowerCase()==="b")egg("key","Secret birthday energy unlocked.")});
+function stopMic(){if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=null;analyser=null;if(micSource)try{micSource.disconnect()}catch(e){}micSource=null}
+function stopHold(){S.hold=false;if(holdStop){holdStop();holdStop=null}}
+function go(n){clearTimeout(sceneTimer);stopHold();stopMic();S.mode="";S.stage=n;const pct=Math.round(n/11*100);$("bar").style.width=pct+"%";document.querySelector(".progress").setAttribute("aria-valuenow",pct);$("skip").hidden=n===0||n===11;main.innerHTML="";render();setMusic();window.scrollTo(0,0)}
+function screen(html,wide=false){main.innerHTML='<section class="screen '+(wide?"wide":"")+'">'+html+'</section>'}
+function btn(id,label,cls="primary"){return '<button id="'+id+'" class="'+cls+'" type="button">'+label+'</button>'}
+function bind(id,fn){const el=$(id);if(el)el.onclick=fn}
+function next(id,n){bind(id,()=>{clickSound();go(n)})}
+function hold(id,fn,release=()=>{}){const el=$(id);if(!el)return;let active=false;const start=e=>{if(active||e.repeat)return;if(e.type==="keydown"&&![" ","Enter"].includes(e.key))return;e.preventDefault();active=true;S.hold=true;fn();holdStop=()=>{active=false;release()}};const end=e=>{if(e.type==="keyup"&&![" ","Enter"].includes(e.key))return;if(active){e.preventDefault();stopHold()}};el.addEventListener("pointerdown",e=>{el.setPointerCapture(e.pointerId);start(e)});el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);el.addEventListener("lostpointercapture",end);el.addEventListener("keydown",start);el.addEventListener("keyup",end);el.addEventListener("blur",()=>stopHold());el.addEventListener("click",e=>{if(e.detail===0&&!active&&!S.hold){fn();release()}})}
+addEventListener("blur",stopHold);document.addEventListener("visibilitychange",()=>{if(document.hidden){stopHold();stopMic();if(S.stage===6&&$("micStatus"))$("micStatus").textContent="Microphone stopped. Enable it again or hold to blow."}});
+function meter(id){return '<div class="meter"><i id="'+id+'"></i></div>'}
+function status(t=""){return '<div class="status" id="status" aria-live="polite">'+t+'</div>'}
+function say(t){if($("status"))$("status").textContent=t}
+function width(id,v){if($(id))$(id).style.width=Math.min(100,Math.max(0,v))+"%"}
+function flower(){return '<svg viewBox="0 0 140 240" class="flowers left" aria-hidden="true"><g stroke="#6e877c" stroke-width="3" fill="none"><path d="M90 240Q45 130 35 65M90 240Q105 130 105 94"/></g><g fill="#68877a"><path d="M65 175Q15 175 20 135Q58 145 65 175M83 205Q85 163 125 153Q117 194 83 205"/></g>'+[[35,65,22],[105,94,17]].map(([x,y,r])=>'<g transform="translate('+x+' '+y+')" class="float">'+Array.from({length:8},(_,i)=>'<ellipse cy="-'+r*.65+'" rx="'+r*.32+'" ry="'+r*.58+'" transform="rotate('+i*45+')" fill="#aa67d8"/>').join("")+'<circle r="'+r*.32+'" fill="#ffd166"/></g>').join("")+'</svg>'}
+function cake(lit=0,interactive=false){const flames=Array.from({length:5},(_,i)=>{let x=120+i*45;return '<g transform="translate('+x+' 115)" '+(interactive?'class="candle" tabindex="0" role="button" aria-label="Candle '+(i+1)+'" data-candle="'+i+'"':'')+'><rect x="-15" y="-65" width="30" height="75" fill="transparent"/><rect x="-5" y="-37" width="10" height="38" rx="3" fill="'+colors[i]+'"/><path d="M-5 -29L5 -34M-5 -17L5 -22M-5 -5L5 -10" stroke="#fff8" stroke-width="3"/>'+(lit&(1<<i)?'<circle cy="-49" r="30" fill="url(#cg)"/><path class="flame" d="M0 -65 Q-14 -48 -5 -41 Q0 -35 6 -42 Q12 -50 0 -65" fill="#ffd166"/>':'<path d="M0 -37v-5" stroke="#d5c5c4" stroke-width="2"/>')+'</g>'}).join("");
+return '<svg class="art" viewBox="0 0 420 290" role="group" aria-label="Five candle birthday cake"><defs><radialGradient id="cg"><stop stop-color="#ffd166" stop-opacity=".7"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient><linearGradient id="ck" x2="0" y2="1"><stop stop-color="#c879e7"/><stop offset="1" stop-color="#652a9c"/></linearGradient><linearGradient id="ic" x2="0" y2="1"><stop stop-color="#fff0ed"/><stop offset="1" stop-color="#e7a9cf"/></linearGradient></defs><ellipse cx="210" cy="268" rx="175" ry="14" fill="#0008"/><ellipse cx="210" cy="260" rx="168" ry="12" fill="#a17db7"/><rect x="62" y="187" width="296" height="66" rx="12" fill="url(#ck)"/><path d="M62 199 Q62 178 210 178 Q358 178 358 199 V211 Q346 226 333 210 Q319 199 305 215 Q291 228 277 211 Q264 200 250 216 Q236 228 222 211 Q208 201 194 216 Q180 229 166 211 Q152 201 138 216 Q124 228 110 211 Q96 199 82 215 Q70 224 62 213Z" fill="url(#ic)"/><path d="M76 240 Q210 253 344 240" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><rect x="94" y="114" width="232" height="73" rx="12" fill="url(#ck)"/><path d="M94 128 Q94 107 210 107 Q326 107 326 128 V139 Q315 151 302 137 Q289 128 276 142 Q263 154 250 139 Q237 128 224 142 Q211 154 198 139 Q185 128 172 142 Q159 154 146 139 Q133 128 120 142 Q107 154 94 140Z" fill="url(#ic)"/><path d="M106 174 Q210 185 314 174" stroke="#ffd166" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>'+flames+'</svg>'}
+function wireCandles(){document.querySelectorAll("[data-candle]").forEach(el=>{const f=()=>light(+el.dataset.candle);el.onclick=f;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}})}
+function gift(){return '<svg class="giftart float" id="giftArt" viewBox="0 0 220 220" aria-label="Glowing gift"><defs><linearGradient id="gg" x2="1" y2="1"><stop stop-color="#b25bf2"/><stop offset="1" stop-color="#5725a0"/></linearGradient></defs><rect x="33" y="85" width="154" height="110" rx="12" fill="url(#gg)" stroke="#d9a6ff"/><path d="M99 85h22v110H99z" fill="#ffd166"/><g id="lid"><rect x="23" y="68" width="174" height="34" rx="8" fill="#9e48d6" stroke="#d9a6ff"/><path d="M99 68h22v34H99z" fill="#ffd166"/><path d="M110 68 Q53 65 63 39 Q75 20 110 68 Q144 20 157 39 Q169 65 110 68" stroke="#ffd166" stroke-width="7" fill="none"/></g></svg>'}
+
+function balloonArt(b,i){let size=.24+b.p/100*.76;return '<svg viewBox="0 0 120 180" class="balloon" data-balloon="'+i+'" role="button" tabindex="0" aria-label="Balloon '+(i+1)+'" style="width:min(23%,120px);overflow:visible;transform:scale('+size+');opacity:'+(b.p===0?.45:1)+'"><defs><radialGradient id="b'+i+'" cx=".3" cy=".25"><stop stop-color="#fff"/><stop offset=".23" stop-color="'+b.color+'"/><stop offset="1" stop-color="'+b.color+'" stop-opacity=".65"/></radialGradient></defs><path d="M60 112 Q40 138 61 172" stroke="#c9b7d8" fill="none"/><path d="M60 109l-7 10h14z" fill="'+b.color+'"/><ellipse cx="60" cy="57" rx="43" ry="53" fill="url(#b'+i+')" stroke="'+b.color+'" stroke-width="1.5"/><ellipse cx="39" cy="33" rx="6" ry="13" fill="#fff5" transform="rotate(28 39 33)"/></svg>'}
+function balloonScreen(){
+ if(!S.balloons.length)resetBalloons();
+ screen('<div class="eyebrow">Challenge 01 / Balloon lab</div><h2>Air engineering</h2><p class="lead">Hold to inflate each balloon. Release near 80–95% to secure it. Too much air and it pops.</p><div class="panel"><div id="balloonRow" style="display:flex;justify-content:center;align-items:center;min-height:150px"></div>'+meter("inflateBar")+status()+'<div class="actions">'+btn("inflate","HOLD TO INFLATE")+'</div></div>');
+ drawBalloons();hold("inflate",()=>tone(180,.25,"triangle",330),()=>{if(S.stage===2)releaseBalloon()});
+}
+function resetBalloons(){S.balloons=Array.from({length:3},(_,i)=>({p:0,color:colors[Math.floor(Math.random()*colors.length)],done:false}));S.active=0}
+function drawBalloons(){if(!$("balloonRow"))return;$("balloonRow").innerHTML=S.balloons.map(balloonArt).join("");width("inflateBar",S.balloons[S.active]?.p||0);say(S.active===3?"Balloon engineering certification: PASSED.":Math.floor(S.balloons[S.active].p)+"% air · "+S.active+" / 3 secured");
+ document.querySelectorAll("[data-balloon]").forEach(el=>{let down=null;el.onpointerdown=e=>{let b=S.balloons[+el.dataset.balloon];if(!b.done)return;down={x:e.clientX,y:e.clientY};el.setPointerCapture(e.pointerId)};el.onpointerup=e=>{if(!down)return;el.animate([{translate:"0 0"},{translate:(e.clientX-down.x)*.3+"px -25px"},{translate:"0 0"}],{duration:650});down=null;clickSound()};el.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&S.balloons[+el.dataset.balloon].done){e.preventDefault();el.animate([{translate:"0 0"},{translate:"0 -25px"},{translate:"0 0"}],650)}}});
+}
+function releaseBalloon(){let b=S.balloons[S.active];if(!b)return;if(b.p>=78&&b.p<98){b.done=true;S.active++;tone(650,.16);if(S.active===3){S.ach.add("Certified balloon engineer");chime();burst();$("inflate").hidden=true;let el=document.createElement("button");el.className="primary";el.textContent="LET’S GET LIT";el.onclick=()=>go(3);$("inflate").parentElement.append(el)}}else if(b.p>0){say("That’s not enough air. Keep holding.")}drawBalloons()}
+function popBalloon(){let b=S.balloons[S.active];if(!b)return;burst(W/2,H*.45,40);tone(520,.13,"sawtooth",70);b.p=0;drawBalloons();say(["That balloon has a family.","Congratulations. Property damage.","Calm down, scientist."][Math.floor(Math.random()*3)])}
+function light(i){if(S.stage!==4||S.lit.includes(i))return;S.lit.push(i);tone(420,.15,"triangle",850);drawCake();say(["Let there be light.","One candle down.","Bro is actually a lighting technician.","Looking brighter already.","Today, everything shines because it’s your day."][S.lit.length-1]);if(S.lit.length===5){$("wishNext").hidden=false;chime()}}
+function mask(){return S.lit.reduce((a,i)=>a|(1<<i),0)}
+function drawCake(){if($("cakeView")){$("cakeView").innerHTML=cake(mask(),S.stage===4||S.stage===6);if(S.stage===6){document.querySelectorAll("[data-candle]").forEach(el=>{el.removeAttribute("tabindex");el.removeAttribute("role");el.style.cursor="default"})}else wireCandles()}document.body.style.setProperty("--warm",S.lit.length);document.body.style.setProperty("--heat",S.lit.length*.10)}
+function cakeView(){return '<div id="cakeView">'+cake(mask())+'</div>'}
+function blowStep(v){if(S.stage!==6||S.blown>=5)return;blowMeter+=v;if(blowMeter>=1){blowMeter=0;let i=S.lit[0];S.lit.shift();S.blown++;tone(350,.12,"sine",160);drawCake();say(["A little harder.","Make sure you actually made your wish.","Bro, those candles aren’t going to extinguish themselves.","Almost there.","THERE WE GO!"][S.blown-1]);width("blowBar",S.blown*20);if(S.blown===5){stopHold();stopMic();S.ach.add("Professional candle extinguisher");$("micStatus").textContent="All candles extinguished.";setTimeout(()=>{if(S.stage===6)go(7)},1000)}}}
+async function startMic(){if(micStream||micPending)return;if(!navigator.mediaDevices?.getUserMedia||!window.isSecureContext){$("micStatus").textContent="Microphone unavailable? No problem. Hold to blow below.";return}micPending=true;$("micStatus").textContent="Waiting for microphone permission…";try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});if(S.stage!==6||document.hidden){stream.getTracks().forEach(t=>t.stop());return}let a=audio();if(!a){stream.getTracks().forEach(t=>t.stop());throw Error("Audio unavailable")}micStream=stream;micSource=a.createMediaStreamSource(stream);analyser=a.createAnalyser();analyser.fftSize=1024;micSource.connect(analyser);$("micStatus").textContent="Microphone active locally. Blow toward it.";let data=new Float32Array(analyser.fftSize);function listen(){if(!analyser||S.stage!==6)return;analyser.getFloatTimeDomainData(data);let rms=Math.sqrt(data.reduce((a,b)=>a+b*b,0)/data.length);if(rms>.035)blowStep(Math.min(.35,(rms-.025)*2.5));if($("cakeView"))$("cakeView").style.filter="brightness("+Math.max(.75,1-rms)+")";requestAnimationFrame(listen)}listen()}catch(e){stopMic();if(S.stage===6)$("micStatus").textContent="Microphone unavailable? No problem. Hold to blow below."}finally{micPending=false}}
+function giftScreen(){screen('<div class="eyebrow">Mystery vault</div><h2>Gift detected</h2><p class="lead">Your birthday gift has been detected. Unfortunately, it is protected by another unnecessary challenge.</p>'+gift()+meter("giftBar")+status("Tap the gift button three times, then hold to charge.")+'<div class="actions">'+btn("giftTap","OPEN THE GIFT")+'</div>');S.gift=0;S.charge=0;
+ const el=$("giftTap");el.onclick=()=>{if(S.gift>=3)return;S.gift++;clickSound();$("giftArt").classList.add("charge");say(["Nah, that’s not enough.","You’re getting closer.","Hold it. Don’t be scared."][S.gift-1]);if(S.gift===3){el.textContent="HOLD TO CHARGE";hold("giftTap",()=>{$("giftArt").classList.add("charge");tone(180,.3,"triangle",500)},()=>{$("giftArt")?.classList.remove("charge")})}}}
+function messageScreen(){screen('<div class="panel message"><div class="eyebrow">A message for you</div><h2 class="gradient">Happy +1, Edge!</h2><div id="messageText"></div><div class="signature"><label for="signature">Signature</label><input id="signature" maxlength="60"></div><div class="actions">'+btn("read","READ AGAIN","ghost")+btn("more","THERE’S STILL MORE")+'</div></div>');
+ $("signature").value=S.signature;$("signature").oninput=e=>S.signature=e.target.value;
+ function reveal(){const lines=["Another year older, another level unlocked.","May this new chapter bring you more wins, more money, genuine happiness, peace of mind, and everything you’ve been hoping for.","May the difficult days make you stronger, the good days give you memories worth keeping, and the opportunities ahead take you further than you imagined.","Keep being yourself. Keep growing. Keep winning.","And whatever happens, never forget how much greatness is still ahead of you.","Enjoy your day, legend.","Happy Birthday, Edge! 🖤"];const box=$("messageText");box.innerHTML="";lines.forEach((t,i)=>{let p=document.createElement("p");p.textContent=t;box.append(p);if(!reduced)p.animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:500,delay:i*180,fill:"both"})})}
+ reveal();bind("read",reveal);next("more",10)}
+const tiles=[["$","GIVE ME MONEY"],["◷","HOW OLD AM I?"],["♫","DANCE MODE"],["♜","GIVE ME CAKE"],["!","DO NOT PRESS"],["✧","ONE MORE WISH"],["♛","FEEL SPECIAL"],["✦","PARTY MODE"],["⌛","SELF DESTRUCT"],["♡","COMPLIMENT GENERATOR"],["○","SUMMON BALLOONS"],["⚡","MAKE THE WEBSITE ANGRY"]];
+const compliments=["You’re the main character today.","Your existence has been successfully verified.","You’re aging like a legend.","Your birthday aura is dangerously powerful.","The world is slightly less boring because you’re in it.","You deserve good things, even if your jokes are questionable.","Another year of being iconic."];
+let moneyCount=0,angryCount=0,countdown=null,count=10,partyTimer=null,danceTimer=null,escapeCount=0;
+function rand(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function party(on){S.party=on;document.body.classList.toggle("party",on);clearInterval(partyTimer);partyTimer=null;if(on){burst();chime();partyTimer=setInterval(()=>burst(Math.random()*W,Math.random()*H*.5,24),1800)}setMusic();if($("partyTile"))$("partyTile").querySelector("b").textContent=on?"STOP PARTY MODE":"PARTY MODE"}
+function playground(){screen('<div class="eyebrow">Free play / Optional discoveries</div><h2 class="gradient">BIRTHDAY CHAOS MODE</h2><p class="lead">You thought the website was finished?</p><div class="grid">'+tiles.map(([icon,name],i)=>'<button class="tile" id="tile'+i+'"><span>'+icon+'</span><b>'+name+'</b></button>').join("")+'</div><div id="playArea" aria-live="polite"></div><div class="actions">'+btn("finish","VIEW MY ACHIEVEMENT")+'</div>',true);
+ $("tile7").id="partyTile";$("partyTile").querySelector("b").textContent=S.party?"STOP PARTY MODE":"PARTY MODE";
+ for(let i=0;i<12;i++){let el=$(i===7?"partyTile":"tile"+i);el.onclick=()=>play(i)}
+ const dodge=$("tile4");dodge.onpointerenter=e=>{if(e.pointerType==="mouse"&&escapeCount<3){escapeCount++;dodge.style.transform="translateY("+(escapeCount%2?7:-7)+"px)"}};
+ next("finish",11)}
+function playArea(html){if($("playArea"))$("playArea").innerHTML='<div class="panel">'+html+'</div>'}
+function play(i){clickSound();switch(i){
+ case 0:moneyCount++;S.ach.add("Failed to acquire imaginary money");burst(W/2,0,70,"money");tone(750,.12,"square",950);playArea('<h3>Transaction declined.</h3><p class="lead">'+(moneyCount===1?"Reason: Birthday budget exhausted.":rand(["The imaginary bank is still closed.","Your balance is exactly zero imaginary dollars.","Birthday funds have been spent on cake."]))+'</p>'+btn("again","TRY AGAIN ANYWAY"));bind("again",()=>play(0));break;
+ case 1:playArea('<div class="eyebrow">Age scanner</div><div class="scan"></div><p class="lead" id="scanText">Scanning birthday data…</p>');setTimeout(()=>{if($("scanText"))$("scanText").textContent="Age detected: Classified. Maturity detected: Results unavailable."},1100);break;
+ case 2:S.dance=!S.dance;document.body.classList.toggle("party",S.dance||S.party);setMusic();if(S.dance){burst();playArea('<h3>EDGE IS NOW LEGALLY REQUIRED TO DANCE.</h3>')}else playArea('<p>Dance mode stopped.</p>');break;
+ case 3:playArea(cake(31)+'<p class="lead">Calories don’t count on your birthday. Probably.</p><div class="actions">'+[1,2,3].map(n=>btn("slice"+n,"TAKE SLICE "+n,"ghost")).join("")+'</div>');[1,2,3].forEach(n=>bind("slice"+n,()=>{clickSound();$("slice"+n).disabled=true;$("slice"+n).textContent="EATEN"}));break;
+ case 4:burst();document.querySelector("main .screen")?.classList.add("shake");playArea('<h3>You had one instruction.</h3><p class="lead">Exactly what I expected from you.</p>');break;
+ case 5:playArea('<div class="note">✧ Processing wish ✧</div><div class="scan"></div><p class="lead">Free wish limit reached. Upgrade to Birthday Premium for absolutely nothing.</p>'+btn("upgrade","CLAIM FREE UPGRADE"));bind("upgrade",()=>{playArea('<h3>Congratulations. You’re still using the free version.</h3>');chime()});break;
+ case 6:S.ach.add("Birthday legend");burst();chime();playArea('<div style="font-size:58px;color:var(--gold)">♛</div><h3>EDGE</h3><p class="lead">Congratulations. You have officially been promoted from ordinary human to Birthday Legend.</p>');break;
+ case 7:party(!S.party);if(S.party){S.dance=false;playArea('<h3>Party mode active</h3>')}else{document.body.classList.toggle("party",S.dance);playArea('<p>Party mode stopped.</p>')}break;
+ case 8:if(countdown){clearInterval(countdown);countdown=null;playArea('<p>Countdown canceled.</p>');document.body.classList.remove("shake");break}count=10;function show(){playArea('<div class="eyebrow">Fictional countdown</div><h2>'+count+'</h2>'+btn("cancelCount","CANCEL BEFORE IT’S TOO LATE"));bind("cancelCount",()=>play(8))}show();countdown=setInterval(()=>{count--;if(count<=0){clearInterval(countdown);countdown=null;playArea('<h3>Happy Birthday again, bro.</h3><p class="lead">What did you honestly expect to happen? 💀</p>');burst()}else{tone(320,.07);show()}},1000);break;
+ case 9:playArea('<h3 id="compliment"></h3><div class="actions">'+btn("complimentNext","GENERATE ANOTHER")+'</div>');function compliment(){$("compliment").textContent=rand(compliments);clickSound()}compliment();bind("complimentNext",compliment);break;
+ case 10:playArea('<h3>Tap a balloon for a surprise</h3><div id="summons" class="actions"></div>');for(let k=0;k<5;k++){let b=document.createElement("button");b.className="tile";b.style.color=colors[k];b.textContent="●";b.setAttribute("aria-label","Reveal balloon "+(k+1));b.onclick=()=>{burst();b.textContent=rand(["Birthday energy!","A secret wish ✧","Pop!","Legend!"]);b.disabled=true};$("summons").append(b)}break;
+ case 11:angryCount++;if(angryCount<=4){playArea('<h3 id="angryText"></h3>');$("angryText").textContent=["Please stop.","I said stop.","This is becoming personal.","You leave me no choice."][angryCount-1]}else{playArea('<h2 style="color:var(--pink)">DRAMATIC MODE</h2><p class="lead">The website needs a moment.</p>');burst();angryCount=0;setTimeout(()=>{if(S.stage===10&&$("playArea"))$("playArea").innerHTML=""},3000)}break;
+ }}
+function render(){switch(S.stage){
+ case 0:{
+ screen('<div class="eyebrow">Birthday operating system</div><h1 class="gradient">EDGE.EXE</h1><p class="lead" id="bootText">INITIALIZING BIRTHDAY PROTOCOL...</p>'+meter("bootBar")+'<div class="note" id="bootPct">0%</div><div class="actions">'+btn("bootSkip","SKIP LOADING","ghost")+'</div>');
+ next("bootSkip",1);let start=performance.now(),msgs=["Detecting birthday legend...","Loading balloons...","Preparing unnecessary chaos...","Charging birthday energy...","Unlocking another year...","System ready."];
+ function boot(){if(S.stage!==0)return;let p=Math.min(100,Math.floor((performance.now()-start)/32));width("bootBar",p);$("bootPct").textContent=p+"%";$("bootText").textContent=msgs[Math.min(5,Math.floor(p/17))];if(p===100){go(1);return}requestAnimationFrame(boot)}requestAnimationFrame(boot);break}
+ case 1:screen('<div class="eyebrow">Cinematic birthday protocol / 001</div><h1 class="gradient">EDGE.EXE</h1><p class="eyebrow" style="margin-top:15px;color:var(--pink)">Birthday Edition</p><div class="panel" style="margin:24px auto;max-width:650px"><p class="copy"><strong>ATTENTION, EDGE.</strong></p><p class="lead">You have officially unlocked another year of life.</p><p class="copy">However, your birthday celebration is currently protected by several extremely unnecessary security measures.</p><p class="copy" style="margin-top:12px">Complete the challenges to unlock your birthday surprise.</p></div><div class="actions">'+btn("start","START THE EXPERIENCE")+btn("what","WHAT IS THIS?","ghost")+'</div>');
+ bind("start",()=>{clickSound();burst(W/2,H*.4,35);main.classList.add("shake");go(2);setTimeout(()=>main.classList.remove("shake"),600)});bind("what",()=>modal("A completely unnecessary birthday website made especially for you. Now stop asking questions and press start."));break;
+ case 2:balloonScreen();break;
+ case 3:screen('<div class="eyebrow">Challenge 02 / Birthday cake</div><h2>Something is missing...</h2>'+cake(0)+'<p class="lead">Five candles. One birthday legend.</p><div class="actions">'+btn("lightStart","LIGHT IT UP")+'</div>');next("lightStart",4);break;
+ case 4:S.lit=[];screen('<div class="eyebrow">Candle lighting</div><h2>Light the cake</h2><p class="lead">Tap each candle or tap the button to light them in order.</p>'+cakeView()+status("Ready when you are.")+'<div class="actions">'+btn("lightBtn","LIGHT A CANDLE")+'<button class="primary" id="wishNext" hidden>MAKE A WISH</button></div>');drawCake();bind("lightBtn",()=>{let i=[0,1,2,3,4].find(i=>!S.lit.includes(i));if(i!==undefined)light(i)});next("wishNext",5);break;
+ case 5:screen('<div class="eyebrow">A quiet moment</div><h2>Make a wish</h2>'+cake(mask())+'<div class="panel"><p class="copy">Before you continue...<br>Close your eyes.<br>Think about something you genuinely want.<br>Something you hope this new year of your life brings.</p><p class="note" style="margin-top:12px">Make your wish.</p></div><div class="actions">'+btn("wishMade","I MADE MY WISH")+'</div>');bind("wishMade",()=>{clickSound();go(6);say("Good. Now let’s see if you can actually blow these candles out.")});break;
+ case 6:S.lit=[0,1,2,3,4];S.blown=0;blowMeter=0;screen('<div class="eyebrow">Wish protocol</div><h2>Blow out the candles</h2>'+cakeView()+meter("blowBar")+status("Take a deep breath.")+'<p class="tiny" id="micStatus" aria-live="polite">Microphone is optional and stays on this device.</p><div class="actions">'+btn("mic","ENABLE MICROPHONE","ghost")+btn("blow","HOLD TO BLOW")+'<button class="ghost" id="instant">EXTINGUISH INSTANTLY</button></div>');drawCake();bind("mic",startMic);hold("blow",()=>{stopMic();$("micStatus").textContent="Button airflow active."});bind("instant",()=>{S.lit=[];S.blown=5;drawCake();S.ach.add("Professional candle extinguisher");stopMic();go(7)});break;
+ case 7:screen('<div class="eyebrow">Birthday protocol complete</div><h1 class="gradient">HAPPY BIRTHDAY, EDGE!</h1><p class="lead" style="color:var(--gold);letter-spacing:.08em">+1 YEAR. +1 LEVEL. MORE GREATNESS.</p>'+cake(31)+'<div class="actions">'+btn("giftNext","UNLOCK MY GIFT")+'</div>');burst(W/2,H*.35,180);chime();next("giftNext",8);break;
+ case 8:giftScreen();break;
+ case 9:messageScreen();break;
+ case 10:playground();break;
+ case 11:finishScreen();break;
+ }}
+function openGift(){if(S.stage!==8)return;S.charge=100;stopHold();width("giftBar",100);$("giftArt").classList.remove("charge");$("lid").animate([{transform:"translateY(0)"},{transform:"translateY(-65px) rotate(-12deg)",opacity:.2}],{duration:600,fill:"forwards"});say("Gift unlocked.");burst(W/2,H*.4,130);chime();S.ach.add("Successfully unlocked the gift");setTimeout(()=>{if(S.stage===8)go(9)},650)}
+function finishScreen(){party(false);S.dance=false;document.body.classList.remove("party");clearInterval(countdown);countdown=null;const items=["Survived another year",...S.ach,"Completed the birthday experience"];screen('<div class="eyebrow">Achievement unlocked</div><div style="font-size:70px;color:var(--gold)" aria-hidden="true">♛</div><h2 class="gradient">THE BIRTHDAY LEGEND</h2><div class="panel" style="margin-top:22px"><div class="note" id="achCount">0 achievements</div><ul class="achievements">'+items.map(t=>'<li>'+t+'</li>').join("")+'</ul><p class="lead">Another year of life is another opportunity to grow, win, and make memories worth keeping. Enjoy your day, Edge.</p></div><div class="actions">'+btn("replay","REPLAY EXPERIENCE")+'</div>');let k=0;let t=setInterval(()=>{if(!$("achCount")){clearInterval(t);return}k++;$("achCount").textContent=k+" / "+items.length+" achievements";if(k>=items.length)clearInterval(t)},130);chime();burst();bind("replay",()=>{party(false);clearInterval(countdown);S.ach.clear();S.eggs.clear();S.logo=0;S.balloons=[];S.lit=[];S.dance=false;S.party=false;moneyCount=0;angryCount=0;go(0)})}
+$("skip").onclick=()=>{if(S.stage===4){S.lit=[0,1,2,3,4];go(5)}else if(S.stage===6){go(7)}else if(S.stage===8){go(9)}else if(S.stage>0&&S.stage<11)go(S.stage+1)};
+// Update held interactions independently of display refresh rate.
+setInterval(()=>{
+ if(S.stage===2&&S.hold){let b=S.balloons[S.active];if(!b)return;b.p+=1.15;if(b.p>=98){stopHold();popBalloon();return}drawBalloons();if(b.p>90)$("balloonRow").querySelectorAll("[data-balloon]")[S.active]?.classList.add("warn");if(navigator.vibrate&&Math.floor(b.p)%20===0)try{navigator.vibrate(12)}catch(e){}}
+ if(S.stage===6&&S.hold)blowStep(.055);
+ if(S.stage===8&&S.hold&&S.gift>=3){S.charge=Math.min(100,S.charge+1.8);width("giftBar",S.charge);if(S.charge>=100)openGift()}
+},40);
+let lightHeld=false,lightTime=0;
+document.addEventListener("pointerdown",e=>{if(e.target.id==="lightBtn"){lightHeld=true;lightTime=0}});
+addEventListener("pointerup",()=>lightHeld=false);addEventListener("pointercancel",()=>lightHeld=false);addEventListener("blur",()=>lightHeld=false);
+setInterval(()=>{if(S.stage===4&&lightHeld&&++lightTime>=12){lightTime=0;let i=[0,1,2,3,4].find(i=>!S.lit.includes(i));if(i!==undefined)light(i)}},40);
+document.addEventListener("click",e=>{if(e.target===$("sky")||e.target===main){let near=stars.findIndex(s=>Math.hypot(s.x-e.clientX,s.y-e.clientY)<16);if(near>=0)egg("star","May this year bring you unexpected happiness.")}});
+// The original floral illustration is retained as a quiet border.
+document.body.insertAdjacentHTML("afterbegin",flower()+flower().replace("flowers left","flowers right"));
+addEventListener("pagehide",()=>{stopMic();stopHold();clearInterval(musicTimer);clearInterval(partyTimer);clearInterval(countdown)});
+go(0);
+})();
 </script>
 </body>
 </html>
+
